@@ -108,13 +108,7 @@
       }
     ],
     "global": {
-      "anchors": [
-        {
-          "anchor": "Community",
-          "href": "https://discord.gg/TGA9k9u2gE",
-          "icon": "discord"
-        }
-      ]
+      "anchors": []
     }
   },
   "logo": {
@@ -125,7 +119,7 @@
     "links": [
       {
         "label": "Support",
-        "href": "https://discord.gg/TGA9k9u2gE"
+        "href": "mailto:contact@harvestapi.io"
       }
     ],
     "primary": {
@@ -141,8 +135,7 @@
         "items": [
           { "label": "Pricing", "href": "https://harvestapi.io/#pricing" },
           { "label": "Documentation", "href": "https://docs.harvestapi.io" },
-          { "label": "Dashboard", "href": "https://harvestapi.io/admin/dashboard" },
-          { "label": "Community ", "href": "https://discord.gg/TGA9k9u2gE" }
+          { "label": "Dashboard", "href": "https://harvestapi.io/admin/dashboard" }
         ]
       },
       {
