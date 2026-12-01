@@ -65,7 +65,11 @@
           },
           {
             "group": "LinkedIn Job",
-            "pages": ["linkedin-api-reference/job/get", "linkedin-api-reference/job/search"]
+            "pages": [
+              "linkedin-api-reference/job/get",
+              "linkedin-api-reference/job/search",
+              "linkedin-api-reference/job/search-v2"
+            ]
           },
           {
             "group": "LinkedIn Group",

@@ -6,6 +6,11 @@ openapi: 'GET /linkedin/job-search'
 import GeoIdSnippet from '/snippets/geo-id.mdx';
 import GetCompanyId from '/snippets/get-company-id.mdx';
 
+Since November 2026 LinkedIn answers this search with its semantic job search. A search returns at most about 250 jobs
+(about 10 pages), keywords are matched by meaning (quoted phrases are not matched exactly), and the workplace type,
+employment type, experience level and sorting filters may be ignored.
+[Search Jobs V2](/linkedin-api-reference/job/search-v2) applies its filters to every result and pages deeper.
+
 <CodeGroup>
 
 ```javascript JavaScript

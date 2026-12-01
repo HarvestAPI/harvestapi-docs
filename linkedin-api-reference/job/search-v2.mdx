@@ -1,0 +1,62 @@
+---
+title: 'Search Jobs V2'
+openapi: 'GET /linkedin/job-search-v2'
+---
+
+import GeoIdSnippet from '/snippets/geo-id.mdx';
+import GetCompanyId from '/snippets/get-company-id.mdx';
+
+Search LinkedIn jobs with LinkedIn's semantic job search, the search LinkedIn now runs. It matches keywords by meaning,
+so results include related job titles and quoted phrases are not matched exactly. Its filters are applied to every
+result: workplace type, employment type, experience level, date posted, company, Easy Apply and under 10 applicants.
+It has no industry, job function or salary filter and no sorting: `industryId`, `functionId` and `salary`, and values
+its filters do not offer, are answered with status 400, and `sortBy` has no effect.
+
+A location (`location` or `geoId`) is required: the search does not search worldwide.
+
+Each page holds 25 jobs as LinkedIn's results list shows them: the posting time as LinkedIn shows it (`postedAgo`, e.g.
+"3 weeks ago") and the company's name and logo, without its page. Use [Get job](/linkedin-api-reference/job/get) for a
+job's exact posting time, company and description. LinkedIn gives no count: `pagination.totalPages` and
+`pagination.totalElements` are 0, `pagination.hasNextPage` says whether there are more jobs, and a page with fewer than
+25 jobs is the last.
+
+<CodeGroup>
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  search: 'Growth Analyst',
+  location: 'United States',
+  workplaceType: 'remote',
+  postedLimit: 'week',
+  page: '1',
+});
+fetch(`https://api.harvestapi.io/linkedin/job-search-v2?${params.toString()}`, {
+  headers: { 'X-API-Key': '<api-key>' },
+})
+  .then((response) => response.json())
+  .then((data) => console.log(data));
+```
+
+```bash cURL
+curl --request GET \
+  --url 'https://api.harvestapi.io/linkedin/job-search-v2?search=Growth%20Analyst&location=United%20States&workplaceType=remote&postedLimit=week&page=1' \
+  --header 'X-API-Key: <api-key>'
+```
+
+```python Python
+import requests
+
+url = "https://api.harvestapi.io/linkedin/job-search-v2?search=Growth%20Analyst&location=United%20States&workplaceType=remote&postedLimit=week&page=1"
+
+headers = {"X-API-Key": "<api-key>"}
+
+response = requests.request("GET", url, headers=headers)
+
+print(response.text)
+```
+
+</CodeGroup>
+
+<GetCompanyId />
+
+<GeoIdSnippet />

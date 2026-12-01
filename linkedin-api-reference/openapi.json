@@ -879,7 +879,7 @@
     "/linkedin/job-search": {
       "get": {
         "summary": "Search LinkedIn jobs",
-        "description": "Search LinkedIn jobs by title, company, location, and more.",
+        "description": "Search LinkedIn jobs by title, company, location, and more. Since November 2026 LinkedIn answers this search with its semantic job search: a search returns at most about 250 jobs, keywords are matched by meaning (quoted phrases are not matched exactly), and the workplace type, employment type, experience level and sorting filters may be ignored. [Search Jobs V2](/linkedin-api-reference/job/search-v2) applies its filters to every result and pages deeper.",
         "parameters": [
           {
             "name": "search",
@@ -996,7 +996,7 @@
           {
             "name": "page",
             "in": "query",
-            "description": "Page number for pagination, from 1 to 40. LinkedIn returns at most 1000 jobs per search (25 per page), so `pagination.totalPages` is at most 40.",
+            "description": "Page number for pagination, from 1 to 40, 25 jobs a page. LinkedIn now returns at most about 250 jobs per search, so `pagination.totalPages` is about 10.",
             "schema": {
               "type": "integer",
               "default": 1
@@ -1063,6 +1063,192 @@
           },
           "400": {
             "description": "Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/linkedin/job-search-v2": {
+      "get": {
+        "summary": "Search LinkedIn jobs (v2)",
+        "description": "Search LinkedIn jobs with LinkedIn's semantic job search, the search LinkedIn now runs. It matches keywords by meaning, so results include related job titles and quoted phrases are not matched exactly. Its filters are applied to every result: workplace type, employment type, experience level, date posted, company, Easy Apply and under 10 applicants. It has no industry, job function or salary filter and no sorting (`sortBy` is accepted but has no effect): `industryId`, `functionId`, `salary`, and values its filters do not offer, are answered with status 400. A location is required. 25 jobs a page, as LinkedIn's results list shows them; LinkedIn gives no count, so `pagination.totalPages` and `pagination.totalElements` are 0 and `pagination.hasNextPage` says whether there are more jobs.",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": true,
+            "description": "Keywords, up to 500 characters. LinkedIn matches them by meaning: results include related job titles, and quoted phrases are not matched exactly",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "description": "Location as text, e.g. 'United States' or 'Berlin'. A location (this or `geoId`) is required: the search does not search worldwide",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "geoId",
+            "in": "query",
+            "description": "Location as LinkedIn Geo ID. Overrides the location query param. Use the /linkedin/geo-id-search endpoint to find the Geo ID. Worldwide (92000000) is not supported",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "description": "Filter by company ID. One value or multiple comma-separated",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "description": "Filter by company page URL, company ID or company name (a name is matched to a company). One value or multiple comma-separated",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "workplaceType",
+            "in": "query",
+            "description": "Filter by workplace type. One or multiple values comma-separated. Supported values: 'office', 'hybrid', 'remote'",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "employmentType",
+            "in": "query",
+            "description": "Filter by employment type. One or multiple values comma-separated. Supported values: 'full-time', 'part-time', 'contract', 'internship', 'volunteer'",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "experienceLevel",
+            "in": "query",
+            "description": "Filter by experience level. One or multiple values comma-separated. Supported values: 'entry', 'senior', 'manager', 'director', 'executive'",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "postedLimit",
+            "in": "query",
+            "description": "Filter jobs by maximum posted date. Supported values: '24h', 'week', 'month'",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "under10Applicants",
+            "in": "query",
+            "description": "Set to 'true' to get jobs with under 10 applicants only",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "easyApply",
+            "in": "query",
+            "description": "Set to 'true' to get Easy Apply jobs only. There is no filter for jobs without Easy Apply: 'false' is answered with status 400",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number from 1 to 40, 25 jobs a page. A page with fewer than 25 jobs is the last; `pagination.hasNextPage` says whether there are more",
+            "schema": { "type": "integer", "default": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of jobs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "elements": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/JobShortV2"
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "query": {
+                      "type": "object",
+                      "properties": {
+                        "search": { "type": "string" },
+                        "location": { "type": "string" },
+                        "geoId": { "type": "string" },
+                        "geoTitle": { "type": "string" },
+                        "companyIds": { "type": "array", "items": { "type": "string" } },
+                        "page": { "type": "string" }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "elements": [
+                    {
+                      "id": "4490000001",
+                      "url": "https://www.linkedin.com/jobs/view/4490000001",
+                      "title": "Growth Analyst",
+                      "company": {
+                        "name": "Acme",
+                        "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQexample/company-logo_400_400/0/1630568140219"
+                      },
+                      "location": { "linkedinText": "United States (Remote)" },
+                      "workplaceType": "remote",
+                      "postedAgo": "5 days ago",
+                      "salary": "$110K/yr - $140K/yr",
+                      "benefits": "Medical, Vision, Dental, 401(k)",
+                      "easyApply": false,
+                      "earlyApplicant": true,
+                      "verified": true,
+                      "insights": []
+                    },
+                    {
+                      "id": "4490000002",
+                      "url": "https://www.linkedin.com/jobs/view/4490000002",
+                      "title": "Product Analyst, Growth",
+                      "company": { "name": "Globex", "logo": null },
+                      "location": { "linkedinText": "Boston, MA (Remote)" },
+                      "workplaceType": "remote",
+                      "postedAgo": "22 hours ago",
+                      "salary": null,
+                      "benefits": null,
+                      "easyApply": true,
+                      "earlyApplicant": false,
+                      "verified": false,
+                      "insights": ["Actively reviewing applicants"]
+                    }
+                  ],
+                  "pagination": {
+                    "totalPages": 0,
+                    "totalElements": 0,
+                    "pageNumber": 1,
+                    "previousElements": 0,
+                    "pageSize": 25,
+                    "hasNextPage": true
+                  },
+                  "status": 200,
+                  "query": {
+                    "search": "Growth Analyst",
+                    "location": "United States",
+                    "geoId": "103644278",
+                    "geoTitle": "United States",
+                    "companyIds": [],
+                    "page": "1"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`search` or a location is missing, or a parameter or value the search does not support was given (`industryId`, `functionId`, `salary`, `easyApply=false`, an unsupported value), or `page` is over 40",
             "content": {
               "application/json": {
                 "schema": {
@@ -4699,6 +4885,10 @@
           "paginationToken": {
             "type": "string",
             "format": "nullable"
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "description": "Whether there are more results after this page, for searches LinkedIn gives no count for (their totalPages and totalElements are 0)"
           }
         }
       },
@@ -7200,6 +7390,70 @@
           },
           "easyApply": {
             "type": "boolean"
+          }
+        }
+      },
+      "JobShortV2": {
+        "required": ["id"],
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "url": { "type": "string" },
+          "title": { "type": "string", "nullable": true },
+          "company": {
+            "type": "object",
+            "nullable": true,
+            "description": "The company's name and logo. Its page is in the job's details (/linkedin/job)",
+            "properties": {
+              "name": { "type": "string" },
+              "logo": {
+                "type": "string",
+                "nullable": true,
+                "description": "URL of the company logo"
+              }
+            }
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "linkedinText": {
+                "type": "string",
+                "nullable": true,
+                "description": "The location as LinkedIn shows it, e.g. 'Boston, MA (Remote)'"
+              }
+            }
+          },
+          "workplaceType": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["remote", "hybrid", "on_site"],
+            "description": "From the label after the location; null without one"
+          },
+          "postedAgo": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the job was posted, as LinkedIn shows it, e.g. '3 weeks ago'. The exact time is in the job's details (/linkedin/job)"
+          },
+          "salary": {
+            "type": "string",
+            "nullable": true,
+            "description": "The pay range LinkedIn shows, e.g. '$125K/yr - $222K/yr'"
+          },
+          "benefits": {
+            "type": "string",
+            "nullable": true,
+            "description": "The benefits LinkedIn shows, e.g. 'Medical, Vision, Dental, 401(k)'"
+          },
+          "easyApply": { "type": "boolean" },
+          "earlyApplicant": {
+            "type": "boolean",
+            "description": "LinkedIn's 'Be an early applicant'"
+          },
+          "verified": { "type": "boolean", "description": "LinkedIn marks the job as verified" },
+          "insights": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "LinkedIn's other notes on the job, e.g. 'Actively reviewing applicants'"
           }
         }
       },
