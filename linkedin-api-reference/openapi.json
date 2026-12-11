@@ -1151,6 +1151,12 @@
             "in": "query",
             "description": "Page number from 1 to 40, 25 jobs a page. A page with fewer than 25 jobs is the last; `pagination.hasNextPage` says whether there are more",
             "schema": { "type": "integer", "default": 1 }
+          },
+          {
+            "name": "sessionId",
+            "in": "query",
+            "description": "A string of your choice (e.g. a UUID), the same for every page of one search: its pages then continue one LinkedIn results list and neither repeat nor skip jobs. Without it each page is searched anew, and later pages can repeat jobs of earlier ones. See https://docs.harvestapi.io/linkedin-api-reference/leads/search-leads#session-id for how sessions are processed",
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
@@ -2163,14 +2169,6 @@
             }
           },
           {
-            "name": "postedLimit",
-            "in": "query",
-            "description": "Filter posts by maximum posted date. Supported values: '24h', 'week', 'month'. \nSince LinkedIn doesn't offer a way to filter by date, the filtering will be done on our side, due to that the pagination might have incorrect values, because pagination is returned by LinkedIn without applying the postedLimit filter",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "scrapePostedLimit",
             "in": "query",
             "description": "Post-Filter posts by maximum posted date. Supported values: '1h', '24h', 'week','month', '3months', '6months', 'year'. This parameter will be applied after receiving results from LinkedIn, the filtering will be done on our side",
@@ -2271,14 +2269,6 @@
             "name": "company",
             "in": "query",
             "description": "Filter posts by this company URL or universal name or company ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "postedLimit",
-            "in": "query",
-            "description": "Filter posts by maximum posted date. Supported values: '24h', 'week', 'month'. \nSince LinkedIn doesn't offer a way to filter by date, the filtering will be done on our side, due to that the pagination might have incorrect values, because pagination is returned by LinkedIn without applying the postedLimit filter",
             "schema": {
               "type": "string"
             }
@@ -4982,6 +4972,39 @@
               "description": { "type": "string", "description": "The card's text as shown." }
             }
           },
+          "openToCards": {
+            "type": "array",
+            "nullable": true,
+            "description": "Every \"Open to\" card the profile shows, as shown: open to work, hiring, providing services and the other kinds LinkedIn has (`openToWorkCard` and `hiringCard` break the first two down). Empty when the profile shows none; null when they could not be read.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "LinkedIn's type of the card: `CAREER_INTEREST` (open to work), `HIRING_MANAGER` (hiring), `SERVICE_PROVIDER` (providing services), `VOLUNTEERING`, …",
+                  "example": "HIRING_MANAGER"
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true,
+                  "example": "Hiring: Live Medical Scribe"
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true,
+                  "example": "Indivirtus AB7 Scribing & RCM · Sahibzada Ajit Singh Nagar, Punjab, India (On-site) · 903 days ago"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "nullable": true,
+                  "description": "The page the card opens: its details, or the job.",
+                  "example": "https://www.linkedin.com/jobs/view/3919925771/"
+                }
+              }
+            }
+          },
           "premium": { "type": "boolean" },
           "influencer": { "type": "boolean" },
           "memorialized": { "type": "boolean" },
@@ -5234,6 +5257,12 @@
             "items": { "type": "string" }
           },
           "experienceGroupId": { "type": "string" },
+          "positionId": {
+            "type": "string",
+            "nullable": true,
+            "description": "LinkedIn's id of the position, the number in its `urn:li:fsd_profilePosition` urn; null when the profile's data does not name it. A full profile names every position; with `main=true`, only the current top position and the positions that list skills or media carry it.",
+            "example": "2672454319"
+          },
           "startDate": { "$ref": "#/components/schemas/DateObject" },
           "endDate": { "$ref": "#/components/schemas/DateObject" },
           "companyLogo": { "$ref": "#/components/schemas/ImageObject" },
@@ -5503,6 +5532,25 @@
           "issuedBy": { "type": "string" },
           "issuedAt": { "type": "string" },
           "description": { "type": "string" },
+          "media": {
+            "type": "array",
+            "nullable": true,
+            "description": "The media attached to the honor, as the profile shows them: a single attachment with its title and a link to LinkedIn's media viewer, several as thumbnails linking the attachments themselves (a link's page). Only the honors on the profile card (its first two or three) carry their media; null for the others.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string", "nullable": true },
+                "description": { "type": "string", "nullable": true },
+                "url": { "type": "string", "format": "uri", "nullable": true },
+                "thumbnail": {
+                  "type": "string",
+                  "format": "uri",
+                  "nullable": true,
+                  "description": "The preview image."
+                }
+              }
+            }
+          },
           "associatedWith": { "type": "string" },
           "associatedWithLink": {
             "type": "string",

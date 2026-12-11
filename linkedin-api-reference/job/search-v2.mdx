@@ -20,6 +20,11 @@ job's exact posting time, company and description. LinkedIn gives no count: `pag
 `pagination.totalElements` are 0, `pagination.hasNextPage` says whether there are more jobs, and a page with fewer than
 25 jobs is the last.
 
+Pass the same `sessionId` (any string, e.g. a UUID) with every page of a search: its pages then continue one LinkedIn
+results list, up to 1,000 jobs (40 pages), and neither repeat nor skip jobs. Without a `sessionId` each page is searched
+anew, and later pages can repeat jobs of earlier ones. See [Session ID](/linkedin-api-reference/leads/search-leads#session-id)
+for how sessions are processed.
+
 <CodeGroup>
 
 ```javascript JavaScript
