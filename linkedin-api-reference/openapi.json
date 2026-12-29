@@ -1933,6 +1933,212 @@
         }
       }
     },
+    "/linkedin/post-reposts": {
+      "get": {
+        "summary": "Get reposts of LinkedIn post",
+        "description": "Get the reposts of a LinkedIn post, 50 a page, newest first.",
+        "parameters": [
+          {
+            "name": "post",
+            "in": "query",
+            "required": true,
+            "description": "The post: its URL (a `/posts/…` or a `/feed/update/…` link), its urn (`urn:li:activity:…`, `urn:li:ugcPost:…` or `urn:li:share:…`) or its activity ID",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number for pagination, from 1 to 100, 50 reposts a page. Default is 1",
+            "schema": { "type": "integer", "default": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the post's reposts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "elements": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PostShort"
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "query": {
+                      "type": "object",
+                      "properties": {
+                        "post": { "type": "string" },
+                        "page": { "type": "string" }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "elements": [
+                    {
+                      "id": "7540695104886980610",
+                      "linkedinUrl": "https://www.linkedin.com/posts/acme_newoffice-ugcPost-7536437039358706689-Hq3r",
+                      "content": "We are opening our new office in Houston next month.",
+                      "author": {
+                        "id": "12345678",
+                        "urn": "12345678",
+                        "universalName": "acme",
+                        "publicIdentifier": null,
+                        "type": "company",
+                        "name": "Acme",
+                        "linkedinUrl": "https://www.linkedin.com/company/acme/posts",
+                        "info": "12,345 followers",
+                        "website": null,
+                        "websiteLabel": null,
+                        "avatar": {
+                          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQexample/company-logo_400_400/0/1600000000000",
+                          "width": 400,
+                          "height": 400
+                        }
+                      },
+                      "postedAt": {
+                        "timestamp": 1797841812345,
+                        "date": "2026-12-21T08:30:12.345Z",
+                        "postedAgoShort": "2w",
+                        "postedAgoText": "2 weeks ago • Visible to anyone on or off LinkedIn"
+                      },
+                      "postImages": [],
+                      "repostedBy": {
+                        "name": "Jane Smith",
+                        "publicIdentifier": "jane-smith-4b7a2c19",
+                        "universalName": null,
+                        "linkedinUrl": "https://www.linkedin.com/in/jane-smith-4b7a2c19?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAABx7Ld0BqT1o3dXc9zKfP2uWm4hYs8vNe5Q"
+                      },
+                      "repostedAt": {
+                        "timestamp": 1797841812345,
+                        "date": "2026-12-21T08:30:12.345Z"
+                      },
+                      "engagement": {
+                        "likes": 221,
+                        "comments": 3,
+                        "shares": 2,
+                        "reactions": [
+                          { "type": "LIKE", "count": 200 },
+                          { "type": "PRAISE", "count": 21 }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "7537081933347422209",
+                      "linkedinUrl": "https://www.linkedin.com/posts/john-doe-8c3e5f21_newoffice-activity-7537081933347422209-N7Gb",
+                      "content": "Great news for the Houston team. Looking forward to the opening!",
+                      "author": {
+                        "id": "ACoAACm4Tq8BvN2p5eYd1xLgR3wUn6jZt9sOf7A",
+                        "urn": "123456789",
+                        "universalName": null,
+                        "publicIdentifier": "john-doe-8c3e5f21",
+                        "type": "profile",
+                        "name": "John Doe",
+                        "linkedinUrl": "https://www.linkedin.com/in/john-doe-8c3e5f21?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAACm4Tq8BvN2p5eYd1xLgR3wUn6jZt9sOf7A",
+                        "info": "Operations Manager at Acme",
+                        "website": null,
+                        "websiteLabel": null,
+                        "avatar": {
+                          "url": "https://media.licdn.com/dms/image/v2/D5603AQexample/profile-displayphoto-crop_800_800/0/1700000000000",
+                          "width": 800,
+                          "height": 800
+                        }
+                      },
+                      "postedAt": {
+                        "timestamp": 1796980365120,
+                        "date": "2026-12-11T09:12:45.120Z",
+                        "postedAgoShort": "1w",
+                        "postedAgoText": "1 week ago • Visible to anyone on or off LinkedIn"
+                      },
+                      "postImages": [],
+                      "repostId": "7536437042190958592",
+                      "repost": {
+                        "id": "7536437042190958592",
+                        "linkedinUrl": "https://www.linkedin.com/posts/acme_newoffice-activity-7536437042190958592-rgLm",
+                        "content": "We are opening our new office in Houston next month.",
+                        "author": {
+                          "id": "12345678",
+                          "urn": "12345678",
+                          "universalName": "acme",
+                          "publicIdentifier": null,
+                          "type": "company",
+                          "name": "Acme",
+                          "linkedinUrl": "https://www.linkedin.com/company/acme/posts",
+                          "info": "12,345 followers",
+                          "website": null,
+                          "websiteLabel": null,
+                          "avatar": {
+                            "url": "https://media.licdn.com/dms/image/v2/C4E0BAQexample/company-logo_400_400/0/1600000000000",
+                            "width": 400,
+                            "height": 400
+                          }
+                        },
+                        "postedAt": {
+                          "timestamp": 1796826611087,
+                          "date": "2026-12-09T14:30:11.087Z",
+                          "postedAgoShort": "2w",
+                          "postedAgoText": "2 weeks ago • Visible to anyone on or off LinkedIn"
+                        },
+                        "postImages": [],
+                        "engagement": {
+                          "likes": 221,
+                          "comments": 3,
+                          "shares": 2,
+                          "reactions": [
+                            { "type": "LIKE", "count": 200 },
+                            { "type": "PRAISE", "count": 21 }
+                          ]
+                        }
+                      },
+                      "engagement": {
+                        "likes": 3,
+                        "comments": 0,
+                        "shares": 0,
+                        "reactions": [{ "type": "LIKE", "count": 3 }]
+                      }
+                    }
+                  ],
+                  "pagination": {
+                    "totalPages": 1,
+                    "totalElements": 2,
+                    "pageNumber": 1,
+                    "previousElements": 0,
+                    "pageSize": 50
+                  },
+                  "status": 200,
+                  "query": {
+                    "post": "https://www.linkedin.com/posts/acme_newoffice-ugcPost-7536437039358706689-Hq3r",
+                    "page": "1"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`post` is missing or does not name a LinkedIn post: the `error` is `Post URL or ID is not valid`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/linkedin/comment-reactions": {
       "get": {
         "summary": "Get reactions of LinkedIn post comment",
@@ -4972,40 +5178,11 @@
               "description": { "type": "string", "description": "The card's text as shown." }
             }
           },
-          "openToCards": {
-            "type": "array",
+          "premium": {
+            "type": "boolean",
             "nullable": true,
-            "description": "Every \"Open to\" card the profile shows, as shown: open to work, hiring, providing services and the other kinds LinkedIn has (`openToWorkCard` and `hiringCard` break the first two down). Empty when the profile shows none; null when they could not be read.",
-            "items": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "nullable": true,
-                  "description": "LinkedIn's type of the card: `CAREER_INTEREST` (open to work), `HIRING_MANAGER` (hiring), `SERVICE_PROVIDER` (providing services), `VOLUNTEERING`, …",
-                  "example": "HIRING_MANAGER"
-                },
-                "title": {
-                  "type": "string",
-                  "nullable": true,
-                  "example": "Hiring: Live Medical Scribe"
-                },
-                "description": {
-                  "type": "string",
-                  "nullable": true,
-                  "example": "Indivirtus AB7 Scribing & RCM · Sahibzada Ajit Singh Nagar, Punjab, India (On-site) · 903 days ago"
-                },
-                "url": {
-                  "type": "string",
-                  "format": "uri",
-                  "nullable": true,
-                  "description": "The page the card opens: its details, or the job.",
-                  "example": "https://www.linkedin.com/jobs/view/3919925771/"
-                }
-              }
-            }
+            "description": "Whether the profile shows LinkedIn's Premium badge. Members with Premium can hide the badge; LinkedIn then shows no Premium for them, and this is false. Null when it can't be told."
           },
-          "premium": { "type": "boolean" },
           "influencer": { "type": "boolean" },
           "memorialized": { "type": "boolean" },
           "creator": { "type": "boolean" },
@@ -7540,16 +7717,20 @@
                 "type": "string"
               },
               "type": {
-                "type": "boolean"
+                "type": "string",
+                "enum": ["profile", "company"]
               },
               "info": {
-                "type": "boolean"
+                "type": "string",
+                "description": "Headline of a person, follower count of a page"
               },
               "website": {
-                "type": "boolean"
+                "type": "string",
+                "nullable": true
               },
               "websiteLabel": {
-                "type": "boolean"
+                "type": "string",
+                "nullable": true
               },
               "avatar": {
                 "type": "object",
@@ -7666,22 +7847,46 @@
           },
           "repostId": {
             "type": "string",
-            "format": "nullable"
+            "format": "nullable",
+            "description": "ID of the post in `repost`"
           },
           "repost": {
-            "type": "object"
+            "type": "object",
+            "description": "The original post, in this same format, when this post is a repost with thoughts: a post of its own, written by the reposter (`author`), around the post it reposts"
           },
           "repostedBy": {
             "type": "object",
+            "description": "Who reposted the post, when this is a plain repost (one without the reposter's own text). The post is then the original one, with its author, content and counts, except for its `id` and the time in `postedAt` (`timestamp` and `date`), which are the repost's",
             "properties": {
               "publicIdentifier": {
-                "type": "string"
+                "type": "string",
+                "nullable": true,
+                "description": "Public identifier of a person"
+              },
+              "universalName": {
+                "type": "string",
+                "nullable": true,
+                "description": "Universal name of a company page"
               },
               "name": {
                 "type": "string"
               },
               "linkedinUrl": {
                 "type": "string"
+              }
+            }
+          },
+          "repostedAt": {
+            "type": "object",
+            "description": "When a plain repost was made; present together with `repostedBy`",
+            "properties": {
+              "timestamp": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "date": {
+                "type": "string",
+                "format": "date-time"
               }
             }
           },
