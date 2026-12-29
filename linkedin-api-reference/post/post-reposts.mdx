@@ -5,13 +5,16 @@ openapi: 'GET /linkedin/post-reposts'
 
 Get the reposts of a LinkedIn post: 50 reposts a page, newest first.
 
-Each element is a post, in the format of the post lists (for example [Profile Posts](/linkedin-api-reference/profile/profile-posts)):
+Each element is one repost: who reposted the post (`repostedBy`) and when (`repostedAt`), with the repost's own `id` and
+`linkedinUrl`.
 
-- A **plain repost** (reposted without the reposter's own text) is the original post with `repostedBy`, who reposted
-  it, and `repostedAt`, when. Its `id` is the ID of the repost, and `postedAt.date` and `postedAt.timestamp` are the
-  time of the repost too.
-- A **repost with thoughts** is the reposter's own post: `author` is the reposter, `content` is their text, and `repost`
-  holds the original post.
+- A **plain repost** (reposted without the reposter's own text) has nothing more: `content` and `engagement` are `null`.
+  LinkedIn's list gives the reposter's name, profile and picture, not their headline: `repostedBy.info` is `null`.
+- A **repost with thoughts** is a post of the reposter's own: `content` is their text, `engagement` holds the counts of
+  their post, and `repostedBy.info` is their headline.
+
+The reposted post itself is not repeated in the elements. Use [Get post](/linkedin-api-reference/post/get-post) to get
+it.
 
 ### Pagination
 

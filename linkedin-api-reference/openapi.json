@@ -1963,7 +1963,7 @@
                     "elements": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/PostShort"
+                        "$ref": "#/components/schemas/PostRepost"
                       }
                     },
                     "pagination": {
@@ -1989,119 +1989,52 @@
                   "elements": [
                     {
                       "id": "7540695104886980610",
-                      "linkedinUrl": "https://www.linkedin.com/posts/acme_newoffice-ugcPost-7536437039358706689-Hq3r",
-                      "content": "We are opening our new office in Houston next month.",
-                      "author": {
-                        "id": "12345678",
-                        "urn": "12345678",
-                        "universalName": "acme",
-                        "publicIdentifier": null,
-                        "type": "company",
-                        "name": "Acme",
-                        "linkedinUrl": "https://www.linkedin.com/company/acme/posts",
-                        "info": "12,345 followers",
-                        "website": null,
-                        "websiteLabel": null,
-                        "avatar": {
-                          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQexample/company-logo_400_400/0/1600000000000",
-                          "width": 400,
-                          "height": 400
-                        }
-                      },
-                      "postedAt": {
-                        "timestamp": 1797841812345,
-                        "date": "2026-12-21T08:30:12.345Z",
-                        "postedAgoShort": "2w",
-                        "postedAgoText": "2 weeks ago • Visible to anyone on or off LinkedIn"
-                      },
-                      "postImages": [],
+                      "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7540695104886980610",
                       "repostedBy": {
+                        "id": "ACoAABx7Ld0BqT1o3dXc9zKfP2uWm4hYs8vNe5Q",
+                        "urn": null,
+                        "type": "profile",
                         "name": "Jane Smith",
                         "publicIdentifier": "jane-smith-4b7a2c19",
                         "universalName": null,
-                        "linkedinUrl": "https://www.linkedin.com/in/jane-smith-4b7a2c19?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAABx7Ld0BqT1o3dXc9zKfP2uWm4hYs8vNe5Q"
-                      },
-                      "repostedAt": {
-                        "timestamp": 1797841812345,
-                        "date": "2026-12-21T08:30:12.345Z"
-                      },
-                      "engagement": {
-                        "likes": 221,
-                        "comments": 3,
-                        "shares": 2,
-                        "reactions": [
-                          { "type": "LIKE", "count": 200 },
-                          { "type": "PRAISE", "count": 21 }
-                        ]
-                      }
-                    },
-                    {
-                      "id": "7537081933347422209",
-                      "linkedinUrl": "https://www.linkedin.com/posts/john-doe-8c3e5f21_newoffice-activity-7537081933347422209-N7Gb",
-                      "content": "Great news for the Houston team. Looking forward to the opening!",
-                      "author": {
-                        "id": "ACoAACm4Tq8BvN2p5eYd1xLgR3wUn6jZt9sOf7A",
-                        "urn": "123456789",
-                        "universalName": null,
-                        "publicIdentifier": "john-doe-8c3e5f21",
-                        "type": "profile",
-                        "name": "John Doe",
-                        "linkedinUrl": "https://www.linkedin.com/in/john-doe-8c3e5f21?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAACm4Tq8BvN2p5eYd1xLgR3wUn6jZt9sOf7A",
-                        "info": "Operations Manager at Acme",
-                        "website": null,
-                        "websiteLabel": null,
+                        "linkedinUrl": "https://www.linkedin.com/in/jane-smith-4b7a2c19?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAABx7Ld0BqT1o3dXc9zKfP2uWm4hYs8vNe5Q",
+                        "info": null,
                         "avatar": {
                           "url": "https://media.licdn.com/dms/image/v2/D5603AQexample/profile-displayphoto-crop_800_800/0/1700000000000",
                           "width": 800,
                           "height": 800
                         }
                       },
-                      "postedAt": {
-                        "timestamp": 1796980365120,
-                        "date": "2026-12-11T09:12:45.120Z",
-                        "postedAgoShort": "1w",
-                        "postedAgoText": "1 week ago • Visible to anyone on or off LinkedIn"
+                      "repostedAt": {
+                        "timestamp": 1797841812345,
+                        "date": "2026-12-21T08:30:12.345Z"
                       },
-                      "postImages": [],
-                      "repostId": "7536437042190958592",
-                      "repost": {
-                        "id": "7536437042190958592",
-                        "linkedinUrl": "https://www.linkedin.com/posts/acme_newoffice-activity-7536437042190958592-rgLm",
-                        "content": "We are opening our new office in Houston next month.",
-                        "author": {
-                          "id": "12345678",
-                          "urn": "12345678",
-                          "universalName": "acme",
-                          "publicIdentifier": null,
-                          "type": "company",
-                          "name": "Acme",
-                          "linkedinUrl": "https://www.linkedin.com/company/acme/posts",
-                          "info": "12,345 followers",
-                          "website": null,
-                          "websiteLabel": null,
-                          "avatar": {
-                            "url": "https://media.licdn.com/dms/image/v2/C4E0BAQexample/company-logo_400_400/0/1600000000000",
-                            "width": 400,
-                            "height": 400
-                          }
-                        },
-                        "postedAt": {
-                          "timestamp": 1796826611087,
-                          "date": "2026-12-09T14:30:11.087Z",
-                          "postedAgoShort": "2w",
-                          "postedAgoText": "2 weeks ago • Visible to anyone on or off LinkedIn"
-                        },
-                        "postImages": [],
-                        "engagement": {
-                          "likes": 221,
-                          "comments": 3,
-                          "shares": 2,
-                          "reactions": [
-                            { "type": "LIKE", "count": 200 },
-                            { "type": "PRAISE", "count": 21 }
-                          ]
+                      "content": null,
+                      "engagement": null
+                    },
+                    {
+                      "id": "7537081933347422209",
+                      "linkedinUrl": "https://www.linkedin.com/posts/john-doe-8c3e5f21_newoffice-activity-7537081933347422209-N7Gb",
+                      "repostedBy": {
+                        "id": "ACoAACm4Tq8BvN2p5eYd1xLgR3wUn6jZt9sOf7A",
+                        "urn": "123456789",
+                        "type": "profile",
+                        "name": "John Doe",
+                        "publicIdentifier": "john-doe-8c3e5f21",
+                        "universalName": null,
+                        "linkedinUrl": "https://www.linkedin.com/in/john-doe-8c3e5f21?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAACm4Tq8BvN2p5eYd1xLgR3wUn6jZt9sOf7A",
+                        "info": "Operations Manager at Acme",
+                        "avatar": {
+                          "url": "https://media.licdn.com/dms/image/v2/D5603AQexample2/profile-displayphoto-crop_800_800/0/1700000000000",
+                          "width": 800,
+                          "height": 800
                         }
                       },
+                      "repostedAt": {
+                        "timestamp": 1796980365120,
+                        "date": "2026-12-11T09:12:45.120Z"
+                      },
+                      "content": "Great news for the Houston team. Looking forward to the opening!",
                       "engagement": {
                         "likes": 3,
                         "comments": 0,
@@ -8063,6 +7996,137 @@
               "height": {
                 "type": "integer",
                 "format": "int32"
+              }
+            }
+          }
+        }
+      },
+      "PostRepost": {
+        "type": "object",
+        "description": "One repost of a post: who reposted it and when. The reposted post itself is not repeated",
+        "required": ["id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the repost itself"
+          },
+          "linkedinUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "The repost on LinkedIn: the reposter's post for a repost with thoughts, the feed update of a plain repost"
+          },
+          "repostedBy": {
+            "type": "object",
+            "description": "Who reposted the post: a person or a page",
+            "properties": {
+              "id": {
+                "type": "string",
+                "nullable": true,
+                "description": "Profile ID (`ACoAA…`) of a person, numeric ID of a company or showcase page"
+              },
+              "urn": {
+                "type": "string",
+                "nullable": true,
+                "description": "Numeric member ID of a person, numeric organization ID of a page. `null` for the person behind a plain repost: LinkedIn's list does not give it"
+              },
+              "type": {
+                "type": "string",
+                "nullable": true,
+                "enum": ["profile", "company"]
+              },
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "publicIdentifier": {
+                "type": "string",
+                "nullable": true,
+                "description": "Public identifier of a person"
+              },
+              "universalName": {
+                "type": "string",
+                "nullable": true,
+                "description": "Universal name of a company or showcase page"
+              },
+              "linkedinUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "info": {
+                "type": "string",
+                "nullable": true,
+                "description": "Headline of a person, follower count of a page. `null` for a plain repost: LinkedIn's list does not give it"
+              },
+              "avatar": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "height": {
+                    "type": "integer",
+                    "format": "int32"
+                  }
+                }
+              }
+            }
+          },
+          "repostedAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "When the post was reposted",
+            "properties": {
+              "timestamp": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "date": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "content": {
+            "type": "string",
+            "nullable": true,
+            "description": "The reposter's own text, for a repost with thoughts; `null` for a plain repost"
+          },
+          "engagement": {
+            "type": "object",
+            "nullable": true,
+            "description": "The counts of a repost with thoughts, which is a post of its own; `null` for a plain repost, which has none",
+            "properties": {
+              "likes": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "comments": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "shares": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "reactions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                }
               }
             }
           }
